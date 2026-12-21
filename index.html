@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDK staff survey form</title>
+<meta name="claude:search" content="A phone-friendly anonymous staff survey in English and Arabic, one short screen per topic with 1 to 5 rating buttons, a progress bar and optional comments. Each phone can answer once per round. Steel grey, black and white.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#0c0d0e,#f1f3f4);--mute:light-dark(#4c545b,#aab3ba);--steel:light-dark(#d5dbe0,#262c31);--line:light-dark(#8b959d,#66717a);--red:light-dark(#c91c12,#ff7a6f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7}
+h1,h2{font-family:"Inter Tight","IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.25}
+[dir=rtl] h1,[dir=rtl] h2{font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:600;line-height:1.45}
+h1{font-size:21px}h2{font-size:28px}p{margin:0}
+header{background:var(--steel);padding:14px 18px}
+.w{max-width:640px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#bar{height:6px;background:var(--steel)}#bar i{display:block;height:100%;background:var(--ink);width:0}
+main{padding:26px 18px 40px}#v{display:grid;gap:24px}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:50px;padding:10px 22px;border:0;border-radius:5px;background:var(--ink);color:var(--bg);font-weight:600;cursor:pointer}
+button.a{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+button:disabled{opacity:.5}#lang{min-height:44px;padding:6px 14px;flex:none}
+select,textarea{width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:5px;background:var(--bg);font-size:17px}
+textarea{min-height:120px;resize:vertical}label.f{display:grid;gap:7px;font-weight:600}label.f>*{font-weight:400}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}legend{padding:0 0 10px;font-weight:600}
+.s{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;direction:ltr}.s.n{grid-template-columns:repeat(6,minmax(0,1fr))}
+.s label{position:relative}.s input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.s span{display:grid;place-items:center;height:54px;border:1.5px solid var(--line);border-radius:5px;font-weight:600;font-size:19px}
+.s input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible,.s input:focus-visible+span{outline:3px solid #2f7de1;outline-offset:2px}
+.e{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute);direction:ltr}
+.box{background:var(--steel);padding:16px;border-radius:5px}.m{color:var(--mute);font-size:15px}.err{color:var(--red);font-weight:600}.err:empty{display:none}
+.nav{display:flex;gap:12px;justify-content:space-between}.nav button:only-child{flex:1}
+</style>
+</head>
+<body>
+<header><div class="w top"><h1 id="ttl">DDK Employee Experience Survey</h1><button id="lang" class="a" type="button">العربية</button></div></header>
+<div id="bar"><i></i></div>
+<main><div class="w" id="v" aria-live="polite"></div></main>
+<script>
+{
+// Paste the Web app URL from Google here. Empty means preview: nothing is sent.
+const API="";
+const C={"title":["DDK Employee Experience Survey","استبيان تجربة الموظفين في DDK"],"promise":["This survey is anonymous. We do not ask for your name, employee number, age, nationality or job title, and we do not record who has answered. Results are shown only for groups of 5 people or more. This phone only remembers that it has answered, not what you said.","هذا الاستبيان مجهول الهوية. لا نسألك عن اسمك أو رقمك الوظيفي أو عمرك أو جنسيتك أو مسماك الوظيفي، ولا نسجّل من أجاب. تُعرض النتائج فقط للمجموعات المكوّنة من 5 أشخاص أو أكثر. يتذكر هذا الهاتف فقط أنه تمت الإجابة، ولا يحفظ إجاباتك."],"scale":["1 = strongly disagree, 5 = strongly agree. You may skip any question.","1 = لا أوافق بشدة، 5 = أوافق بشدة. يمكنك تخطي أي سؤال."],"ends":["Strongly disagree / لا أوافق بشدة","Strongly agree / أوافق بشدة"],"dept":["Your department","قسمك"],"pnts":["Prefer not to say","أفضّل عدم الإجابة"],"depts":[["Finance","المالية"],["Front Office","المكاتب الأمامية"],["Sales and Marketing","المبيعات والتسويق"],["Housekeeping","التدبير الفندقي"],["Laundry","المغسلة"],["Food and Beverages","الأغذية والمشروبات"],["Kitchen","المطبخ"],["Stewarding","غسيل الأواني ونظافة المطبخ"],["Engineering","الهندسة والصيانة"],["IT","تقنية المعلومات"],["Human Resources","الموارد البشرية"],["Recreation","الترفيه"],["Materials","المواد والمخازن"],["Revenue and Reservation","الإيرادات والحجوزات"]],"topics":[{"t":["Satisfaction and engagement","الرضا والاندماج في العمل"],"q":[["I am satisfied with my job at the hotel.","أنا راضٍ عن عملي في الفندق."],["I feel motivated to do my best work.","أشعر بالحماس لتقديم أفضل ما لدي في العمل."]]},{"t":["Working environment","بيئة العمل"],"q":[["My work area is safe and in good condition.","مكان عملي آمن وبحالة جيدة."],["I have the tools and equipment I need.","تتوفر لدي الأدوات والمعدات التي أحتاجها."],["My workload and schedule are reasonable.","حجم عملي وجدول دوامي معقولان."]]},{"t":["Management and leadership","الإدارة والقيادة"],"q":[["My manager treats me with respect.","يعاملني مديري باحترام."],["My manager gives clear direction and useful feedback.","يقدّم مديري توجيهات واضحة وملاحظات مفيدة."],["I trust the hotel's leadership.","أثق بقيادة الفندق."]]},{"t":["Salary, benefits and welfare","الراتب والمزايا ورعاية الموظفين"],"q":[["My pay is fair for the work I do.","راتبي عادل مقارنةً بالعمل الذي أقوم به."],["The benefits and staff facilities meet my needs.","المزايا والمرافق المخصصة للموظفين تلبي احتياجاتي."]]},{"t":["Communication and teamwork","التواصل والعمل الجماعي"],"q":[["I receive the information I need on time.","أحصل على المعلومات التي أحتاجها في الوقت المناسب."],["Departments work well together.","تتعاون الأقسام فيما بينها بشكل جيد."]]},{"t":["Career and training","التطور المهني والتدريب"],"q":[["I receive the training I need.","أحصل على التدريب الذي أحتاجه."],["I can see a future for myself at this hotel.","أرى لنفسي مستقبلاً في هذا الفندق."]]},{"t":["Culture and fairness","ثقافة العمل والعدالة"],"q":[["People are treated fairly, whoever they are.","يُعامَل الجميع بعدالة أياً كانوا."],["I can raise a concern without fear.","أستطيع طرح أي مشكلة دون خوف."]]},{"t":["Canteen cleanliness","نظافة مطعم الموظفين"],"q":[["The staff canteen, tables and utensils are clean.","مطعم الموظفين وطاولاته وأدواته نظيفة."],["Food is handled and served hygienically.","يتم التعامل مع الطعام وتقديمه بطريقة صحية."]]},{"t":["Canteen food quality","جودة طعام الموظفين"],"q":[["The canteen food tastes good and is fresh.","طعام مطعم الموظفين لذيذ وطازج."],["There is enough variety and choice.","يوجد تنوع وخيارات كافية."]]}],"rec":["How likely are you to recommend DDK as a place to work?","ما مدى احتمال أن توصي بـ DDK كمكان للعمل؟"],"recends":["Not at all / غير محتمل إطلاقاً","Extremely likely / محتمل جداً"],"overall":["Overall","التقييم العام"],"voice":["Your concerns and suggestions","ملاحظاتك واقتراحاتك"],"best":["What does the hotel do best?","ما أكثر شيء يجيده الفندق؟"],"worst":["What should improve first?","ما الذي يجب تحسينه أولاً؟"],"good":["Tell us something that works well (optional)","أخبرنا بشيء يسير بشكل جيد (اختياري)"],"bad":["Tell us a concern or suggestion (optional)","أخبرنا بمشكلة أو اقتراح (اختياري)"],"thanks":["Thank you. Your answers are anonymous.","شكراً لك. إجاباتك مجهولة الهوية."]};
+const U={start:["Start","ابدأ"],next:["Next","التالي"],back:["Back","السابق"],send:["Send my answers","إرسال إجاباتي"],sending:["Sending…","جارٍ الإرسال…"],choose:["Choose","اختر"],
+time:["About five minutes. 21 ratings and two optional comments.","حوالي خمس دقائق. 21 سؤال تقييم وتعليقان اختياريان."],
+names:["Please do not write names in the comments.","يرجى عدم كتابة أسماء في التعليقات."],
+done:["This phone has already answered","تمت الإجابة من هذا الهاتف"],doneT:["Each phone or computer can answer once per round. Thank you for taking part.","يمكن لكل هاتف أو حاسوب الإجابة مرة واحدة في كل دورة. شكراً لمشاركتك."],
+closed:["The survey is closed now","الاستبيان مغلق حالياً"],opens:["It opens on ","يفتح بتاريخ "],
+thanks:["Thank you","شكراً لك"],sent:["Your answers were sent. Nobody can see who sent them.","تم إرسال إجاباتك. لا يمكن لأحد معرفة من أرسلها."],
+another:["Next person","الشخص التالي"],needOne:["Please answer at least one rating before sending.","يرجى الإجابة عن سؤال تقييم واحد على الأقل قبل الإرسال."],
+net:["Your answers were not sent. Check your internet connection and try again.","لم يتم إرسال إجاباتك. تحقق من اتصال الإنترنت وحاول مرة أخرى."],
+code:["This shared computer link is not valid. Ask for a new one.","رابط الحاسوب المشترك غير صالح. اطلب رابطاً جديداً."],
+load:["Opening the survey…","جارٍ فتح الاستبيان…"],retry:["Try again","حاول مرة أخرى"],noload:["The survey could not open. Check your internet connection.","تعذر فتح الاستبيان. تحقق من اتصال الإنترنت."],
+prev:["Preview: nothing is sent or saved.","معاينة: لا يتم إرسال أو حفظ أي شيء."],test:["Test: this answer goes to the Test sheet only.","اختبار: تُحفظ هذه الإجابة في صفحة الاختبار فقط."],reset:["Try the preview again","جرّب المعاينة مرة أخرى"]};
+const E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),$=i=>document.getElementById(i);
+const Q=new URLSearchParams(location.search),test=Q.get("test")==="1",desk=(Q.get("desk")||"").slice(0,20),prev=!API;
+let L=/^ar/i.test(navigator.language)?1:0,step=0,err="",busy=false,view="load",info={round:"Preview"},A;
+const rnd=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,"0")).join("");
+const fresh=()=>{A={q:Array(20).fill(null),rec:null,dept:"",best:"",worst:"",good:"",bad:"",token:rnd()};step=0;err=""};fresh();
+const K=()=>"ddk-survey-done-"+info.round;
+const marked=()=>{if(desk||test)return false;try{if(localStorage.getItem(K()))return true}catch{}return document.cookie.includes(encodeURIComponent(K())+"=1")};
+const mark=()=>{if(desk||test)return;try{localStorage.setItem(K(),"1")}catch{}try{document.cookie=encodeURIComponent(K())+"=1;max-age=8000000;path=/;SameSite=Lax"}catch{}};
+const t=k=>U[k][L],c=k=>C[k][L],N=C.topics.length,LAST=N+2;let qi=0;const first=C.topics.map(x=>{const a=qi;qi+=x.q.length;return a});
+const keep=()=>{try{window.claude?.hot?.snapshot(()=>({A,step,L}))}catch{}};
+const sc=(name,a,b,val,q,e)=>`<fieldset><legend>${E(q)}</legend><div class="s ${b>5?"n":""}">${Array.from({length:b-a+1},(_,i)=>`<label><input type="radio" id="${name}-${a+i}" name="${name}" value="${a+i}" ${val===a+i?"checked":""}><span>${a+i}</span></label>`).join("")}</div><div class="e"><span dir="auto">${a} = ${E(e[0].split(" / ")[L])}</span><span dir="auto">${b} = ${E(e[1].split(" / ")[L])}</span></div></fieldset>`;
+const sel=(id,l,a,none)=>`<label class="f">${E(l)}<select id="${id}"><option value="">${E(none)}</option>${a.map((x,i)=>`<option value="${i}" ${A[id]===String(i)?"selected":""}>${E(x[L])}</option>`).join("")}</select></label>`;
+const day=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d).toLocaleDateString(L?"ar-IQ":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
+function draw(top){
+ document.documentElement.lang=L?"ar":"en";document.documentElement.dir=L?"rtl":"ltr";$("ttl").textContent=c("title");$("lang").textContent=L?"English":"العربية";$("lang").lang=L?"en":"ar";
+ const note=prev?`<p class="m">${t("prev")}</p>`:test?`<p class="m">${t("test")}</p>`:"";let h="",p=0;
+ if(view==="load")h=`<p>${t("load")}</p>`;
+ else if(view==="noload")h=`<h2>${t("noload")}</h2><button id="retry">${t("retry")}</button>`;
+ else if(view==="closed")h=`<h2>${t("closed")}</h2>${info.next?`<p>${t("opens")}${E(day(info.next))}.</p>`:""}`;
+ else if(view==="done"){p=100;h=`<h2>${t("done")}</h2><p>${t("doneT")}</p>${prev?`<button id="reset" class="a">${t("reset")}</button>`:""}`}
+ else if(view==="sent"){p=100;h=`<h2>${t("thanks")}</h2><p>${prev?t("prev"):t("sent")}</p>${desk||test?`<button id="again">${t("another")}</button>`:prev?`<button id="reset" class="a">${t("reset")}</button>`:""}`}
+ else{p=step/(LAST+1)*100;
+  if(step===0)h=`${note}<div class="box"><p>${E(c("promise"))}</p></div><p>${t("time")}</p>${sel("dept",c("dept"),C.depts,c("pnts"))}`;
+  else if(step<=N){const T=C.topics[step-1];h=`<h2>${E(T.t[L])}</h2>`+T.q.map((q,i)=>{const n=first[step-1]+i;return sc("q"+(n+1),1,5,A.q[n],q[L],C.ends)}).join("")}
+  else if(step===N+1)h=`<h2>${E(c("overall"))}</h2>`+sc("rec",0,10,A.rec,c("rec"),C.recends);
+  else h=`<h2>${E(c("voice"))}</h2>${sel("best",c("best"),C.topics.map(x=>x.t),t("choose"))}${sel("worst",c("worst"),C.topics.map(x=>x.t),t("choose"))}<label class="f">${E(c("good"))}<textarea id="good" maxlength="1500" dir="auto">${E(A.good)}</textarea></label><label class="f">${E(c("bad"))}<textarea id="bad" maxlength="1500" dir="auto">${E(A.bad)}</textarea></label><p class="m">${t("names")}</p>`;
+  h+=`<p class="err" role="alert">${err?t(err):""}</p><div class="nav">${step?`<button id="back" class="a" ${busy?"disabled":""}>${t("back")}</button>`:""}<button id="next" ${busy?"disabled":""}>${busy?t("sending"):t(step===0?"start":step===LAST?"send":"next")}</button></div>`}
+ $("v").innerHTML=h;$("bar").firstChild.style.width=p+"%";if(top)scrollTo(0,0)}
+document.addEventListener("input",e=>{const i=e.target.id,n=e.target.name||"";if(e.target.type==="radio"){n==="rec"?A.rec=+e.target.value:A.q[+n.slice(1)-1]=+e.target.value}else if(i in A)A[i]=e.target.value;keep()});
+async function send(){
+ if(!A.q.some(v=>v!=null)){err="needOne";draw();return}
+ if(marked()){view="done";draw(true);return}
+ busy=true;err="";draw();let r;
+ if(prev)r={ok:true};else try{const n=x=>x===""?null:+x;const x=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...A,dept:n(A.dept),best:n(A.best),worst:n(A.worst),test,desk})});r=await x.json()}catch{r={error:"net"}}
+ busy=false;if(r.ok){mark();fresh();view="sent"}else if(r.error==="closed"){view="closed"}else err=r.error==="code"?"code":r.error==="empty"?"needOne":"net";draw(!err)}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="lang"){L=1-L;draw()}
+ if(b.id==="next"){if(step<LAST){step++;err="";draw(true)}else send()}
+ if(b.id==="back"){step--;err="";draw(true)}
+ if(b.id==="again"){fresh();view="form";draw(true)}
+ if(b.id==="reset"){try{localStorage.removeItem(K())}catch{}try{document.cookie=encodeURIComponent(K())+"=;max-age=0;path=/"}catch{}fresh();view="form";draw(true)}
+ if(b.id==="retry")boot();keep()});
+async function boot(){view="load";draw();
+ if(!prev)try{info=await(await fetch(API)).json();if(typeof info.open!=="boolean")throw 0}catch{view="noload";draw();return}
+ view=prev||test||info.open?(marked()?"done":"form"):"closed";draw()}
+const d=window.claude?.hot?.data;if(d?.A){A=d.A;step=d.step;L=d.L}
+boot();
+}
+</script>
+</body>
+</html>
