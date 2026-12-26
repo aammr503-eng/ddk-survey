@@ -4,4 +4,4 @@ The survey page for staff, in English and Arabic (`index.html`).
 
 This repository holds the questions only. Answers are never stored here, and must never be added.
 
-To connect the page, put the answer store's web app address in `const API=""` in `index.html`. While it is empty the page runs as a preview and sends nothing.
+The page sends answers to the address in `const API` in `index.html`. If that is empty, the page runs as a preview and sends nothing. Add `?test=1` to the web address to send an answer to the Test sheet only.
